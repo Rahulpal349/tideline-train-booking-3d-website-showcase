@@ -2,6 +2,8 @@
 
 Tideline is a 3D website for booking a train that crosses the sea. The idea in one sentence: **you see your berth before you book it.**
 
+The 3D scene was made in Blender. It is a real 3D world, shown in real time.
+
 It is a concept. The train line, the times, the fares and the free berths are made up, and no real ticket is booked. This is the short, **simplified** story. The exact methods and the source code are not in here.
 
 ![The first screen: a green engine and blue coaches on a long low bridge](screenshots/01-hero.jpg)

@@ -8,6 +8,8 @@
 
 A 3D website for booking a train that crosses the sea. You look at the train from above, open a coach, check every berth, go inside, and leave with a ticket.
 
+**The 3D scene was made in Blender. It is a real 3D world, shown in real time.**
+
 **[Screenshots](screenshots)** &nbsp;·&nbsp; **[Prompts](prompts.md)** &nbsp;·&nbsp; **[Pseudocode](pseudocode.md)** &nbsp;·&nbsp; **[How we made it](how-we-made.md)**
 
 </div>
