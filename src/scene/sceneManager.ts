@@ -374,7 +374,8 @@ export class SceneManager {
       const b = berths.find((x) => x.number === bNum) ?? berths[0];
 
       if (b && cc === 'CC') {
-        const eyeX = cx + b.localX - 2.1;
+        const clampedLocalX = THREE.MathUtils.clamp(b.localX - 2.1, -7.8, 7.2);
+        const eyeX = cx + clampedLocalX;
         const eyeY = 2.95;
         const eyeZ = 0.72;
         this.desiredPos.set(eyeX, eyeY, eyeZ);
@@ -385,7 +386,12 @@ export class SceneManager {
         );
         this.desiredTarget.copy(this.desiredPos).addScaledVector(dir, 5);
       } else if (b) {
-        const eyeX = cx + b.localX + (b.isSide ? -0.35 : b.facingX * 0.65);
+        const clampedLocalX = THREE.MathUtils.clamp(
+          b.localX + (b.isSide ? -0.35 : b.facingX * 0.65),
+          -7.6,
+          7.6
+        );
+        const eyeX = cx + clampedLocalX;
         const eyeY = 3.05;
         const eyeZ = 0.72;
         this.desiredPos.set(eyeX, eyeY, eyeZ);
@@ -414,8 +420,8 @@ export class SceneManager {
 
     if (view === 'ticket') {
       // Serene low side-on view rolling steadily right past behind the transparent ticket window!
-      this.desiredTarget.set(cx - 10, 0.2, 0);
-      this.desiredPos.set(cx - 10, 1.4, 24.5);
+      this.desiredTarget.set(cx - 10, 1.35, 0);
+      this.desiredPos.set(cx - 10, 2.0, 22.8);
     }
   }
 

@@ -501,16 +501,6 @@ export class AppUI {
                   : ''
               }
             </div>
-            <!-- SVG paper mat cuts the exact crisp outer frame around the live WebGL window -->
-            <svg class="ticket-mat-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <mask id="tk-hole-mask">
-                  <rect width="100" height="100" fill="white" />
-                  <rect x="6" y="7" width="94" height="86" rx="4" ry="4" fill="black" />
-                </mask>
-              </defs>
-              <rect width="100" height="100" fill="#fbf9f4" mask="url(#tk-hole-mask)" />
-            </svg>
           </div>
 
           <div class="ticket-body">

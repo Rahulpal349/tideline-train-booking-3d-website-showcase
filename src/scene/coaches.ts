@@ -70,9 +70,17 @@ export class CoachRakeSystem {
   private lastAvailabilityRef: Record<string, Set<number>> | null = null;
   private lastSelectedRef: number[] = [];
   private lastOpenCoachId: string | null = null;
+  private interiorLights: THREE.PointLight[] = [];
 
   constructor(scene: THREE.Scene, tex: TextureBundle) {
     this.tex = tex;
+
+    // Warm moving interior fill lights attached above whichever coach is open (keeps Night/Blue Hour crisp!)
+    for (let i = 0; i < 3; i++) {
+      const pl = new THREE.PointLight('#ffebd0', 0, 14, 1.4);
+      scene.add(pl);
+      this.interiorLights.push(pl);
+    }
 
     this.berthMatFree = new THREE.MeshStandardMaterial({
       map: tex.berthVinyl,
@@ -894,6 +902,20 @@ export class CoachRakeSystem {
       // Glow coach windows at sunset/blue hour/night
       for (const gm of c.windowGlowMats) {
         gm.opacity = winOpacity;
+      }
+    }
+
+    // Track warm interior fill lights over the open coach
+    const openObj = this.lastOpenCoachId ? this.coaches.get(this.lastOpenCoachId) : undefined;
+    const lightIntensity = openObj && openObj.openAmount > 0.1 ? (0.45 + lampGlow * 1.45) * openObj.openAmount : 0;
+    const offsets = [-5.4, 0, 5.4];
+    for (let i = 0; i < this.interiorLights.length; i++) {
+      const pl = this.interiorLights[i];
+      if (openObj && lightIntensity > 0.01) {
+        pl.position.set(openObj.worldX + offsets[i], COACH_ROOF_Y - 0.35, 0.0);
+        pl.intensity = lightIntensity * 3.8;
+      } else {
+        pl.intensity = 0;
       }
     }
   }
