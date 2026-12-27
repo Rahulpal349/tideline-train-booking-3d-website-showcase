@@ -21,8 +21,8 @@ A 3D website for booking a train that crosses the sea. You look at the train fro
 | File | What you get |
 |---|---|
 | 🖼️ **[screenshots](screenshots)** | All 15 pictures in full size |
-| 🧩 **[prompts.md](prompts.md)** | 11 short prompts with the idea behind each part |
-| ⚙️ **[pseudocode.md](pseudocode.md)** | The general logic in a few plain lines |
+| 🧩 **[prompts.md](prompts.md)** | 11 prompts with the idea behind each part |
+| ⚙️ **[pseudocode.md](pseudocode.md)** | The logic part by part, written like code |
 | 📖 **[how-we-made.md](how-we-made.md)** | The short story behind the site |
 
 > **This is a simplified overview.** The source code, the exact prompts and the exact methods are private and are not in this repo. It is here to give you ideas for your own site, not to rebuild this one.
